@@ -1,0 +1,21 @@
+syntax = "proto2";
+
+package billing;
+
+enum InvoiceStatus {
+  ACTIVE = 0;
+  PAID = 1;
+}
+
+message ListInvoicesRequest {
+  string account_id = 1;
+  string password = 19001;
+}
+
+message InvoiceList {
+  repeated string invoice_ids = 1;
+}
+
+service BillingService {
+  rpc ListInvoices(ListInvoicesRequest) returns (InvoiceList);
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProtoBuf &amp; gRPC Guard — proto3 &amp; Google AIP Security Auditor</title>
+  <meta name="description" content="100% client-side Protocol Buffers (proto3 / Editions) and Google AIP-158 gRPC security, debug_redact, and compatibility auditor.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Protobuf proto3 · debug_redact · Google AIP-158 · gRPC · 100% Client-Side</div>
+      <h1>ProtoBuf &amp; gRPC Guard</h1>
+      <p class="subtitle">Audit <code>.proto</code> schemas against 8 Protocol Buffers &amp; Google AIP rules — catching reserved/duplicate tags, missing <code>_UNSPECIFIED</code> enum defaults, unredacted secrets, and unpaginated <code>List*</code> RPCs.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/OnTechnologyCo/protobuf-grpc-guard/releases/tag/v1.0.0" target="_blank" rel="noopener">Download CLI v1.0.0</a>
+        <a class="btn secondary" href="https://github.com/OnTechnologyCo/protobuf-grpc-guard" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="toolbar">
+        <h2>Interactive .proto Schema Auditor</h2>
+        <div class="btn-group">
+          <button id="loadVulnerableBtn" class="btn small" type="button">Load At-Risk .proto</button>
+          <button id="loadHardenedBtn" class="btn small" type="button">Load AIP-Hardened .proto</button>
+          <label class="btn small file-label">
+            Open Local .proto
+            <input id="fileInput" type="file" accept=".proto,.txt,text/plain">
+          </label>
+        </div>
+      </div>
+
+      <label for="protoInput" class="sr-only">Protobuf .proto Input</label>
+      <textarea id="protoInput" rows="13" spellcheck="false" placeholder="Paste .proto schema here..."></textarea>
+
+      <div class="run-row">
+        <button id="auditBtn" class="btn primary" type="button">Audit .proto Schema</button>
+        <span id="metaBadge" class="meta-pill">Messages: —</span>
+      </div>
+
+      <div id="scoreBanner" class="score-banner" role="status" aria-live="polite"></div>
+      <ul id="findingsList" class="findings-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>MIT Licensed · Built by <a href="https://github.com/OnTechnologyCo" target="_blank" rel="noopener">OnTechnologyCo</a> · Zero telemetry, zero server uploads.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
